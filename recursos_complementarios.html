@@ -44,20 +44,27 @@
 			<article class="recurso">
 				<div class="nombre"><strong>PROGRAMA DEL CURSO PDS 2026</strong><span>Documento del programa del curso PDS 2026</span></div>
 				<div class="acciones">
-					<button class="previsualizar" type="button" data-pdf="https://raw.githubusercontent.com/francosb16/ruta-aprendizaje/main/recursos%20ruta%20de%20aprendizaje/Programa_Curso_PDSySM_2026.pdf">Previsualizar</button>
+					<button class="previsualizar" type="button" data-pdf="https://raw.githubusercontent.com/francosb16/ruta-aprendizaje/main/recursos%20ruta%20de%20aprendizaje/Programa_Curso_PDSySM_2026.pdf" data-titulo="PROGRAMA DEL CURSO PDS 2026">Previsualizar</button>
 					<a class="descargar" href="https://raw.githubusercontent.com/francosb16/ruta-aprendizaje/main/recursos%20ruta%20de%20aprendizaje/Programa_Curso_PDSySM_2026.pdf" download>Descargar</a>
+				</div>
+			</article>
+			<article class="recurso">
+				<div class="nombre"><strong>CARTILLA DE CONTENIDOS: APOYO, PREVENCIÓN DEL SUICIDIO Y PROTECCIÓN DE LA SALUD MENTAL</strong><span>Cartilla de contenidos del curso de apoyo, prevención del suicidio y protección de la salud mental</span></div>
+				<div class="acciones">
+					<button class="previsualizar" type="button" data-pdf="https://raw.githubusercontent.com/francosb16/ruta-aprendizaje/main/recursos%20ruta%20de%20aprendizaje/Cartilla%20de%20contenidos%20curso%20Apoyo%20prevenci%C3%B3n%20del%20suicidio%20y%20protecci%C3%B3n%20salud%20mental.pdf" data-titulo="CARTILLA DE CONTENIDOS: APOYO, PREVENCIÓN DEL SUICIDIO Y PROTECCIÓN DE LA SALUD MENTAL">Previsualizar</button>
+					<a class="descargar" href="https://raw.githubusercontent.com/francosb16/ruta-aprendizaje/main/recursos%20ruta%20de%20aprendizaje/Cartilla%20de%20contenidos%20curso%20Apoyo%20prevenci%C3%B3n%20del%20suicidio%20y%20protecci%C3%B3n%20salud%20mental.pdf" download>Descargar</a>
 				</div>
 			</article>
 		</div>
 	</main>
 	<dialog class="vista-previa" aria-labelledby="titulo-vista-previa">
 		<div class="vista-previa-cabecera">
-			<h2 id="titulo-vista-previa">PROGRAMA DEL CURSO PDS 2026</h2>
+			<h2 id="titulo-vista-previa">Previsualización del documento</h2>
 			<button class="cerrar-vista-previa" type="button">Cerrar</button>
 		</div>
 		<p class="estado-vista-previa" role="status" hidden></p>
 		<div class="pdf-contenedor">
-			<canvas class="pdf-canvas" aria-label="Previsualización del programa del curso"></canvas>
+			<canvas class="pdf-canvas" aria-label="Previsualización del documento PDF"></canvas>
 		</div>
 	</dialog>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -65,6 +72,7 @@
 		const vistaPrevia = document.querySelector(".vista-previa");
 		const pdfCanvas = vistaPrevia.querySelector(".pdf-canvas");
 		const estadoVistaPrevia = vistaPrevia.querySelector(".estado-vista-previa");
+		const tituloVistaPrevia = vistaPrevia.querySelector("#titulo-vista-previa");
 		const context = pdfCanvas.getContext("2d");
 		const pdfjsLibInstance = window.pdfjsLib;
 		let pdfDoc = null;
@@ -101,10 +109,13 @@
 			}
 		}
 
-		document.querySelector(".previsualizar").addEventListener("click", async (evento) => {
-			const urlPdf = evento.currentTarget.dataset.pdf;
-			vistaPrevia.showModal();
-			await renderPdf(urlPdf);
+		document.querySelectorAll(".previsualizar").forEach((boton) => {
+			boton.addEventListener("click", async (evento) => {
+				const botonActual = evento.currentTarget;
+				tituloVistaPrevia.textContent = botonActual.dataset.titulo;
+				vistaPrevia.showModal();
+				await renderPdf(botonActual.dataset.pdf);
+			});
 		});
 
 		vistaPrevia.querySelector(".cerrar-vista-previa").addEventListener("click", () => {
