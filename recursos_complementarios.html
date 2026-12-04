@@ -10,7 +10,7 @@
 		body { margin:0; background:#f4f7f9; color:var(--texto); font-family:Arial,Helvetica,sans-serif; line-height:1.45; }
 		.contenedor { width:100%; max-width:840px; margin:0 auto; padding:8px 10px 14px; }
 		.lista { display:grid; gap:8px; }
-		.recurso { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:13px; padding:13px 15px; border:1px solid var(--borde); border-left:4px solid var(--turquesa); border-radius:9px; background:#fff; }
+		.recurso { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:13px; padding:13px 15px; border:1px solid var(--borde); border-left:4px solid var(--turquesa); border-radius:9px; background:#fff; box-shadow:0 4px 14px rgba(23,50,77,.07); }
 		.recurso:nth-child(2) { border-left-color:var(--amarillo); }
 		.recurso:nth-child(3) { border-left-color:var(--coral); }
 		.recurso:nth-child(4) { border-left-color:var(--azul); }
@@ -18,7 +18,7 @@
 		.nombre strong { display:block; overflow-wrap:anywhere; color:var(--azul); font-size:.94rem; }
 		.nombre span { display:block; margin-top:2px; color:#687681; font-size:.78rem; }
 		.acciones { display:flex; align-items:center; gap:8px; }
-		.acciones a, .acciones button { display:inline-flex; align-items:center; justify-content:center; min-width:104px; padding:9px 12px; border:0; border-radius:7px; color:#fff; font-family:inherit; font-size:.82rem; font-weight:700; text-decoration:none; cursor:pointer; }
+		.acciones a, .acciones button { display:inline-flex; align-items:center; justify-content:center; min-width:104px; padding:9px 12px; border:0; border-radius:7px; color:#fff; font-family:inherit; font-size:.8rem; font-weight:bold; text-decoration:none; cursor:pointer; }
 		.previsualizar { background:var(--azul); }
 		.descargar { background:var(--turquesa); }
 		.acciones a:hover, .acciones a:focus-visible, .acciones button:hover, .acciones button:focus-visible { filter:brightness(.88); outline:3px solid rgba(53,184,176,.3); outline-offset:2px; }
@@ -27,8 +27,8 @@
 		.vista-previa-cabecera { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; background:var(--azul); color:#fff; }
 		.vista-previa-cabecera h2 { margin:0; font-size:1rem; }
 		.cerrar-vista-previa { padding:5px 10px; border:1px solid rgba(255,255,255,.7); border-radius:5px; background:transparent; color:#fff; font:inherit; cursor:pointer; }
-		.pdf-contenedor { width:100%; height:calc(100% - 44px); background:#f4f7f9; }
-		.pdf-iframe { display:block; width:100%; height:100%; border:0; background:#f4f7f9; }
+		.estado-vista-previa { margin:0; padding:12px 14px; }
+		.vista-previa iframe { display:block; width:100%; height:calc(100% - 44px); border:0; }
 		@media (max-width:560px) {
 			.contenedor { padding:6px 8px 12px; }
 			.recurso { grid-template-columns:1fr; gap:10px; padding:11px; }
@@ -40,42 +40,70 @@
 <body>
 	<main class="contenedor">
 		<div class="lista">
-			<article class="recurso">
-				<div class="nombre"><strong>PROGRAMA DEL CURSO PDS 2026</strong><span>Documento del programa del curso PDS 2026</span></div>
-				<div class="acciones">
-					<button class="previsualizar" type="button" data-pdf="https://raw.githubusercontent.com/francosb16/ruta-aprendizaje/main/recursos%20ruta%20de%20aprendizaje/Programa_Curso_PDSySM_2026.pdf" data-titulo="PROGRAMA DEL CURSO PDS 2026">Previsualizar</button>
-					<a class="descargar" href="https://github.com/francosb16/ruta-aprendizaje/raw/refs/heads/main/recursos%20ruta%20de%20aprendizaje/Programa_Curso_PDSySM_2026.pdf" download>Descargar</a>
-				</div>
-			</article>
-			<article class="recurso">
-				<div class="nombre"><strong>CARTILLA DE CONTENIDOS: APOYO, PREVENCIÓN DEL SUICIDIO Y PROTECCIÓN DE LA SALUD MENTAL</strong><span>Cartilla de contenidos del curso de apoyo, prevención del suicidio y protección de la salud mental</span></div>
-				<div class="acciones">
-					<button class="previsualizar" type="button" data-pdf="https://raw.githubusercontent.com/francosb16/ruta-aprendizaje/main/recursos%20ruta%20de%20aprendizaje/Cartilla%20de%20contenidos%20curso%20Apoyo%20prevenci%C3%B3n%20del%20suicidio%20y%20protecci%C3%B3n%20salud%20mental.pdf" data-titulo="CARTILLA DE CONTENIDOS: APOYO, PREVENCIÓN DEL SUICIDIO Y PROTECCIÓN DE LA SALUD MENTAL">Previsualizar</button>
-					<a class="descargar" href="https://github.com/francosb16/ruta-aprendizaje/raw/refs/heads/main/recursos%20ruta%20de%20aprendizaje/Cartilla%20de%20contenidos%20curso%20Apoyo%20prevenci%C3%B3n%20del%20suicidio%20y%20protecci%C3%B3n%20salud%20mental.pdf" download>Descargar</a>
-				</div>
-			</article>
+				<article class="recurso">
+					<div class="nombre"><strong>PROGRAMA DEL CURSO PDS 2026</strong><span>Documento del programa del curso PDS 2026</span></div>
+					<div class="acciones">
+						<button class="previsualizar" type="button" data-pdf="recursos%20ruta%20de%20aprendizaje/Programa_Curso_PDSySM_2026.pdf">Previsualizar</button>
+						<a class="descargar" href="recursos%20ruta%20de%20aprendizaje/Programa_Curso_PDSySM_2026.pdf" download>Descargar</a>
+					</div>
+				</article>
+				<article class="recurso">
+					<div class="nombre"><strong>CARTILLA DE CONTENIDOS DEL CURSO</strong><span>Apoyo en prevención del suicidio y protección de la salud mental</span></div>
+					<div class="acciones">
+						<button class="previsualizar" type="button" data-pdf="recursos%20ruta%20de%20aprendizaje/Cartilla_de_contenidos_curso%20Apoyo_prevenci%C3%B3n_del_suicidi_%20y_protecci%C3%B3n_salud_mental.pdf" data-titulo="CARTILLA DE CONTENIDOS DEL CURSO">Previsualizar</button>
+						<a class="descargar" href="recursos%20ruta%20de%20aprendizaje/Cartilla_de_contenidos_curso%20Apoyo_prevenci%C3%B3n_del_suicidi_%20y_protecci%C3%B3n_salud_mental.pdf" download>Descargar</a>
+					</div>
+				</article>
 		</div>
 	</main>
 	<dialog class="vista-previa" aria-labelledby="titulo-vista-previa">
 		<div class="vista-previa-cabecera">
-			<h2 id="titulo-vista-previa">Previsualización del documento</h2>
+			<h2 id="titulo-vista-previa">PROGRAMA DEL CURSO PDS 2026</h2>
 			<button class="cerrar-vista-previa" type="button">Cerrar</button>
 		</div>
-		<div class="pdf-contenedor">
-			<iframe class="pdf-iframe" title="Previsualización del documento PDF"></iframe>
-		</div>
+		<p class="estado-vista-previa" role="status" hidden></p>
+		<iframe title="Previsualización del programa del curso PDS 2026"></iframe>
 	</dialog>
 	<script>
 		const vistaPrevia = document.querySelector(".vista-previa");
-		const pdfIframe = vistaPrevia.querySelector(".pdf-iframe");
+		const documentoPrevisualizado = vistaPrevia.querySelector("iframe");
+		const estadoVistaPrevia = vistaPrevia.querySelector(".estado-vista-previa");
 		const tituloVistaPrevia = vistaPrevia.querySelector("#titulo-vista-previa");
+		let urlPrevisualizacion;
 
-		document.querySelectorAll(".previsualizar").forEach((boton) => {
-			boton.addEventListener("click", (evento) => {
-				const botonActual = evento.currentTarget;
-				tituloVistaPrevia.textContent = botonActual.dataset.titulo;
-				pdfIframe.src = botonActual.dataset.pdf;
-				vistaPrevia.showModal();
+		document.querySelectorAll(".previsualizar").forEach((botonPrevisualizar) => {
+			botonPrevisualizar.addEventListener("click", async (evento) => {
+			const boton = evento.currentTarget;
+			const urlPdf = boton.dataset.pdf;
+			tituloVistaPrevia.textContent = boton.dataset.titulo || boton.closest(".recurso").querySelector(".nombre strong").textContent;
+			documentoPrevisualizado.title = `Previsualización de ${tituloVistaPrevia.textContent}`;
+			boton.disabled = true;
+			estadoVistaPrevia.hidden = false;
+			estadoVistaPrevia.textContent = "Cargando documento...";
+			documentoPrevisualizado.hidden = true;
+			vistaPrevia.showModal();
+
+			try {
+				if (window.location.protocol === "file:") {
+					documentoPrevisualizado.src = urlPdf;
+				} else {
+					const respuesta = await fetch(urlPdf);
+					if (!respuesta.ok) {
+						throw new Error(`No se pudo cargar el documento (${respuesta.status}).`);
+					}
+					const contenidoPdf = await respuesta.blob();
+					urlPrevisualizacion = URL.createObjectURL(
+						new Blob([contenidoPdf], { type: "application/pdf" })
+					);
+					documentoPrevisualizado.src = urlPrevisualizacion;
+				}
+				estadoVistaPrevia.hidden = true;
+				documentoPrevisualizado.hidden = false;
+			} catch (error) {
+				estadoVistaPrevia.textContent = `Error al cargar la previsualización: ${error.message}`;
+			} finally {
+				boton.disabled = false;
+			}
 			});
 		});
 
@@ -84,7 +112,13 @@
 		});
 
 		vistaPrevia.addEventListener("close", () => {
-			pdfIframe.removeAttribute("src");
+			documentoPrevisualizado.src = "";
+			documentoPrevisualizado.hidden = false;
+			estadoVistaPrevia.hidden = true;
+			if (urlPrevisualizacion) {
+				URL.revokeObjectURL(urlPrevisualizacion);
+				urlPrevisualizacion = undefined;
+			}
 		});
 	</script>
 </body>
